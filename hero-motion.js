@@ -14,6 +14,10 @@
 
   let context, source, area;
   let paintedFrame = null;
+  let waves;
+  let waveFrame = null;
+  let waveStart = 0;
+  let lastHandChange = 0;
   const frames = new Map();
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -115,17 +119,110 @@
     return output;
   }
 
+  function createWaveBand(left, top, width, height) {
+    const scale = area.scale;
+    const band = {
+      x: Math.round(left * scale),
+      y: Math.round(top * scale),
+      width: Math.round(width * scale),
+      height: Math.round(height * scale)
+    };
+    const layer = document.createElement('canvas');
+    layer.width = band.width;
+    layer.height = band.height;
+    const mask = layer.cloneNode();
+    const maskContext = mask.getContext('2d');
+
+    // Feather the sampling area into the original chalkboard.
+    const horizontal = maskContext.createLinearGradient(0, 0, band.width, 0);
+    const vertical = maskContext.createLinearGradient(0, 0, 0, band.height);
+    for (const [gradient, fade] of [[horizontal, 10 / width], [vertical, 9 / height]]) {
+      gradient.addColorStop(0, 'transparent');
+      gradient.addColorStop(fade, '#000');
+      gradient.addColorStop(1 - fade, '#000');
+      gradient.addColorStop(1, 'transparent');
+    }
+    maskContext.fillStyle = horizontal;
+    maskContext.fillRect(0, 0, band.width, band.height);
+    maskContext.globalCompositeOperation = 'destination-in';
+    maskContext.fillStyle = vertical;
+    maskContext.fillRect(0, 0, band.width, band.height);
+    return { ...band, layer, mask, context: layer.getContext('2d') };
+  }
+
+  function prepareWaves() {
+    const overlay = document.createElement('canvas');
+    overlay.width = canvas.width;
+    overlay.height = canvas.height;
+    overlay.hidden = true;
+    overlay.setAttribute('aria-hidden', 'true');
+    const bands = [
+      createWaveBand(352, 44, 235, 80),
+      createWaveBand(367, 124, 309, 57)
+    ];
+    figure.append(overlay);
+    return { overlay, context: overlay.getContext('2d'), bands };
+  }
+
+  function drawWaves(time) {
+    const idle = time - lastHandChange;
+    if (idle >= 240) {
+      stopWaves();
+      return;
+    }
+
+    const elapsed = time - waveStart;
+    const strength = 4.2 * smoothstep(elapsed / 60) * (1 - smoothstep((idle - 28) / 212));
+    const phase = elapsed * 0.022;
+    const strip = Math.max(1, Math.round(3 * area.scale));
+    waves.context.clearRect(0, 0, waves.overlay.width, waves.overlay.height);
+    waves.bands.forEach((band, index) => {
+      const surface = band.context;
+      for (let offset = 0; offset < band.width; offset += strip) {
+        const width = Math.min(strip, band.width - offset);
+        const position = offset / area.scale;
+        const shift = strength * (0.72 * Math.sin(phase - position / 44 + index * 0.9)
+          + 0.28 * Math.sin(phase * 0.65 + position / 38));
+        surface.drawImage(photo, band.x + offset, band.y - shift * area.scale,
+          width, band.height, offset, 0, width, band.height);
+      }
+      surface.globalCompositeOperation = 'destination-in';
+      surface.drawImage(band.mask, 0, 0);
+      surface.globalCompositeOperation = 'source-over';
+      waves.context.drawImage(band.layer, band.x, band.y);
+    });
+    waves.overlay.hidden = false;
+    waveFrame = requestAnimationFrame(drawWaves);
+  }
+
+  function moveWaves() {
+    waves ??= prepareWaves();
+    lastHandChange = performance.now();
+    if (waveFrame === null) {
+      waveStart = lastHandChange;
+      waveFrame = requestAnimationFrame(drawWaves);
+    }
+  }
+
+  function stopWaves() {
+    if (waveFrame !== null) cancelAnimationFrame(waveFrame);
+    waveFrame = null;
+    if (waves) waves.overlay.hidden = true;
+  }
+
   function paint(pose) {
     if (pose === paintedFrame) return;
     if (!frames.has(pose)) frames.set(pose, makeFrame(pose));
     context.putImageData(frames.get(pose), area.x, area.y);
     canvas.hidden = false;
     paintedFrame = pose;
+    moveWaves();
   }
 
   function stop() {
     paintedFrame = null;
     canvas.hidden = true;
+    stopWaves();
   }
 
   figure.addEventListener('pointermove', (event) => {
