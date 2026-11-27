@@ -215,3 +215,14 @@
 @media (max-width:370px) {
   .metrics strong { font-size:1.02rem }
 }
+
+.video-cover-poster { background:#292623 }
+.video-cover-poster img { object-fit:cover }
+.video-cover-poster button:not([hidden]) { place-items:end start; padding:10px }
+.video-cover-poster button span {
+  width:clamp(44px,5vw,64px);
+  background:rgb(28 24 23 / .48);
+  border:1px solid rgb(255 255 255 / .65);
+}
+.video-cover-poster button span::before { border-left-width:clamp(12px,1.35vw,19px); border-block-width:clamp(7px,.8vw,11px) }
+.video-cover-poster button:hover span { background:rgb(28 24 23 / .72) }
