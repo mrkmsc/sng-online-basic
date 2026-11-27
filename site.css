@@ -98,18 +98,18 @@ section[id],div[id] { scroll-margin-top:20px }
 .format ul { display:flex; flex-wrap:wrap; gap:6px 18px; padding:0; list-style:none }
 .format li { position:relative; padding-left:24px; font-size:.93rem }
 .format li::before { content:"✓"; position:absolute; left:0; color:var(--red); font-weight:700 }
-.video-pair { display:grid; grid-template-columns:minmax(0,9fr) minmax(0,13fr); align-items:start; gap:14px; margin-top:14px }
-.video { display:grid; grid-template-columns:minmax(0,1fr); color:#f5eee4; background:#2b2a28; border-radius:17px; overflow:hidden; min-width:0 }
-.video-lead { color:var(--ink); background:#eee6db; border:1px solid var(--line) }
+.video-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px }
+.video { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; color:#f5eee4; background:#2b2a28; border:1px solid transparent; border-radius:17px; overflow:hidden; min-width:0 }
+.video-lead { color:var(--ink); background:#eee6db; border-color:var(--line) }
 .video-cover { position:relative }
-.video-cover img,.video-cover .video-frame { width:100%; height:auto; aspect-ratio:1671/941 }
+.video-cover img,.video-frame { width:100%; height:auto; aspect-ratio:1671/941 }
 .video-cover button { position:absolute; inset:0; width:100%; padding:0; border:0; background:transparent; cursor:pointer }
 .video-cover button:not([hidden]) { display:grid; place-items:center }
 .video-cover button:focus-visible { outline:3px solid var(--red); outline-offset:-4px }
 .video-cover button span { display:grid; place-items:center; width:clamp(56px,8vw,98px); aspect-ratio:1; border-radius:50%; color:#fff; background:#292421cc; transition:background-color .2s }
 .video-cover button:hover span { background:var(--red) }
 .video-cover button span::before { content:""; width:0; height:0; margin-left:9%; border-block:clamp(9px,1.5vw,17px) solid transparent; border-left:clamp(16px,2.5vw,28px) solid currentColor }
-.video-frame { aspect-ratio:16/9; width:100%; background:#242323 }
+.video-frame { background:#242323 }
 .video iframe { display:block; width:100%; height:100%; border:0 }
 .video figcaption { margin:15px; padding-left:14px; border-left:1px solid #ce514b }
 .video a { display:inline-block; font-size:.76rem; margin-top:11px }
@@ -227,7 +227,7 @@ details p { margin:0 20px 12px 0; font-size:.88rem }
  .learning-grid article { flex-direction:row; gap:13px }
  .format { align-items:flex-start; gap:12px }
  .format ul { display:grid }
- .video-pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+ .video-pair { gap:8px }
  .video-pair h3 { font-size:1.05rem; overflow-wrap:anywhere }
  .video-pair p { font-size:.8rem; overflow-wrap:anywhere }
  .video-pair figcaption { margin:10px; padding-left:7px }
