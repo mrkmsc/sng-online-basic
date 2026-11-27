@@ -1,0 +1,71 @@
+<!-- Вставьте в один блок T123 на отдельной странице Тильды для V2. Оставьте на странице штатный блок оплаты и корзину. -->
+<div id="sng-basic-v2-embed">
+  <p id="sng-basic-v2-fallback"><a href="https://mrkmsc.github.io/sng-online-basic/v2/" target="_blank" rel="noopener">Открыть базовый онлайн-курс в отдельной вкладке</a></p>
+</div>
+<style>
+  #sng-basic-v2-embed > iframe { display:block; width:100%; border:0; margin:0; padding:0; }
+  #sng-basic-v2-embed > p { margin:1rem auto; text-align:center; }
+  html.sng-basic-v2-embedded #rec511571703 {
+    position:fixed !important; top:0 !important; left:-200vw !important;
+    width:100% !important; height:0 !important; overflow:hidden !important;
+    visibility:hidden !important; pointer-events:none !important;
+  }
+</style>
+<script>
+(() => {
+  const base = new URL('https://mrkmsc.github.io/sng-online-basic/v2/');
+  const course = document.getElementById('sng-basic-v2-embed');
+  const allowedParents = new Set(['https://psy-sng.ru', 'https://www.psy-sng.ru']);
+  const original = new URLSearchParams(location.search).has('checkout');
+  if (!course || original || !allowedParents.has(location.origin)) return;
+  const fallback = document.getElementById('sng-basic-v2-fallback');
+  const source = new URL(base);
+  source.searchParams.set('embed', '1');
+  source.searchParams.set('parent', location.origin);
+  if (location.hash === '#video') source.hash = 'video';
+
+  const frame = document.createElement('iframe');
+  frame.title = 'Все виды гипноза — онлайн-курс СНГ';
+  frame.height = '0';
+  frame.setAttribute('scrolling', 'no');
+  frame.setAttribute('allowfullscreen', '');
+  frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
+
+  function paymentControl() {
+    return document.querySelector('#rec511571703 a[href^="#order:"]');
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== base.origin || event.source !== frame.contentWindow ||
+        event.data?.channel !== 'sng-basic-v2') return;
+    const { type, height, offset } = event.data;
+    if (type === 'height' && Number.isInteger(height) && height > 0 && height <= 100000) {
+      frame.height = String(height);
+      fallback.hidden = true;
+      if (paymentControl() && document.getElementById('rec813339612')) {
+        document.documentElement.classList.add('sng-basic-v2-embedded');
+        const payment = document.getElementById('rec511571703');
+        payment.setAttribute('aria-hidden', 'true');
+        payment.inert = true;
+      }
+    }
+    if (type === 'anchor' && Number.isInteger(offset) && offset >= 0 && offset <= Number(frame.height)) {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, frame.getBoundingClientRect().top + scrollY + offset - 20),
+        behavior: reduced ? 'auto' : 'smooth' });
+    }
+    if (type === 'checkout' && event.data.kind === 'full') {
+      const control = paymentControl();
+      if (control && document.getElementById('rec813339612')) control.click();
+    }
+  });
+  frame.addEventListener('load', () => {
+    frame.contentWindow.postMessage({
+      channel: 'sng-basic-v2', type: 'init',
+      checkout: Boolean(paymentControl() && document.getElementById('rec813339612'))
+    }, base.origin);
+  });
+  frame.src = source.href;
+  course.prepend(frame);
+})();
+</script>
