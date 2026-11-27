@@ -29,6 +29,16 @@ if ('IntersectionObserver' in window) {
   observer.observe(diagram);
 }
 
+const videoCover = document.querySelector('.video-cover');
+const playVideo = videoCover.querySelector('button');
+const playerTemplate = videoCover.querySelector('template');
+
+playVideo.hidden = false;
+playVideo.addEventListener('click', () => {
+  videoCover.replaceChildren(playerTemplate.content.cloneNode(true));
+  videoCover.querySelector('iframe').focus({ preventScroll: true });
+});
+
 const params = new URLSearchParams(location.search);
 const allowedParents = new Set(['https://psy-sng.ru', 'https://www.psy-sng.ru']);
 const parentOrigin = params.get('parent');
