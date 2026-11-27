@@ -1,4 +1,4 @@
-import { renderProgram } from './program.js';
+import { renderProgram } from './program.js?v=3';
 import { renderOptionalSections } from './options.js';
 
 renderProgram(document.getElementById('program-content'));

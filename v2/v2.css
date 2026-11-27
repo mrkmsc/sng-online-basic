@@ -55,7 +55,6 @@
 .program-topics { list-style:none; margin-bottom:12px; padding-left:0 }
 .program-topics li { border-top:1px solid var(--line); padding:9px 0 }
 .program-topics p { margin:4px 0 0; font-size:.95rem }
-.program-source { margin-top:12px }
 .system-label { margin-bottom:10px }
 .diagram-panel { container-type:inline-size }
 .diagram { width:100% }
@@ -172,5 +171,47 @@
   .audience-grid,.optional-grid,.platform-layout > ul { grid-template-columns:1fr }
   .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .metrics .icon { width:22px; height:22px }
+  .metrics strong { font-size:1.02rem }
+}
+
+/* Keep the lead demo prominent and supporting videos compact. */
+.video-feature {
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  grid-template-rows:auto;
+  align-items:center;
+}
+.video-feature figcaption { margin:clamp(14px,3vw,38px) }
+.video-feature h3 { font-size:clamp(1.45rem,2.7vw,2.5rem) }
+.video-feature p { font-size:1rem }
+.video-cover-gesture { background:#e9dfd1 }
+.video-cover-gesture img {
+  aspect-ratio:auto; max-height:100%; object-fit:contain;
+  mask-image:radial-gradient(ellipse at center,#000 37%,transparent 76%);
+}
+.video-duration {
+  position:absolute; z-index:1; right:9px; bottom:9px; padding:3px 7px;
+  color:white; background:#242321d9; border-radius:6px; font-size:.76rem;
+  pointer-events:none;
+}
+.video-subheading { margin-top:clamp(20px,3vw,38px) }
+.video-picks { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch }
+.program-video { margin-top:clamp(19px,3vw,35px); max-width:48rem }
+.program-video .video {
+  margin-top:10px; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  grid-template-rows:auto; align-items:center;
+}
+.metrics strong { font-size:clamp(1.2rem,2vw,1.9rem) }
+
+@media (max-width:860px) {
+  .metrics strong { font-size:1.28rem }
+}
+@media (max-width:680px) {
+  .video-picks { grid-template-columns:minmax(0,1fr) }
+  .video-feature,.program-video .video { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr }
+}
+@media (max-width:600px) {
+  .metrics strong { font-size:1.12rem }
+}
+@media (max-width:370px) {
   .metrics strong { font-size:1.02rem }
 }
