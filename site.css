@@ -98,8 +98,8 @@ section[id],div[id] { scroll-margin-top:20px }
 .format ul { display:flex; flex-wrap:wrap; gap:6px 18px; padding:0; list-style:none }
 .format li { position:relative; padding-left:24px; font-size:.93rem }
 .format li::before { content:"✓"; position:absolute; left:0; color:var(--red); font-weight:700 }
-.video { display:grid; grid-template-columns:1.25fr 1fr; align-items:center; color:#f5eee4; background:#2b2a28; border-radius:17px; overflow:hidden; min-width:0 }
-.video-lead { grid-template-columns:1fr; margin-top:14px; color:var(--ink); background:#eee6db; border:1px solid var(--line) }
+.video { display:grid; grid-template-columns:minmax(0,1fr); color:#f5eee4; background:#2b2a28; border-radius:17px; overflow:hidden; min-width:0 }
+.video-lead { max-width:720px; margin:14px auto 0; color:var(--ink); background:#eee6db; border:1px solid var(--line) }
 .video-cover { position:relative }
 .video-cover img,.video-cover .video-frame { width:100%; height:auto; aspect-ratio:1671/941 }
 .video-cover button { position:absolute; inset:0; width:100%; padding:0; border:0; background:transparent; cursor:pointer }
@@ -114,7 +114,7 @@ section[id],div[id] { scroll-margin-top:20px }
 .video a { display:inline-block; font-size:.76rem; margin-top:11px }
 .video p { color:#e7dfd6 }
 .video-lead p { color:inherit }
-.media-extra { margin-top:13px; max-width:800px }
+.media-extra { max-width:1040px; margin:18px auto 0 }
 .trajectory { display:grid; grid-template-columns:.95fr 1.52fr .6fr; gap:18px; align-items:center }
 .trajectory h2 { margin:8px 0; font-size:clamp(1.65rem,2.8vw,2.75rem) }
 .trajectory p { font-size:.85rem }
@@ -183,9 +183,6 @@ details p { margin:0 20px 12px 0; font-size:.88rem }
  .module h3 { padding-right:35px }
  .system-detail { grid-template-columns:1fr 1.1fr; gap:12px }
  .learning-grid article { flex-direction:column; gap:6px }
- .video { grid-template-columns:1fr }
- .media-extra { max-width:none }
- .media-extra .video { grid-template-columns:1fr 1fr }
  .tuition { grid-template-columns:1fr }
  .checkout-actions { border-left:0; padding-left:0 }
 }
@@ -228,7 +225,6 @@ details p { margin:0 20px 12px 0; font-size:.88rem }
  .diagram-panel { padding:6px }
  .principles { gap:13px }
  .learning-grid article { flex-direction:row; gap:13px }
- .media-extra .video { grid-template-columns:1fr }
  .format { align-items:flex-start; gap:12px }
  .format ul { display:grid }
  .video figcaption { margin:13px }
