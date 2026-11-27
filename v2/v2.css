@@ -2,12 +2,10 @@
 [hidden] { display:none !important }
 .section { margin-top:clamp(42px, 6vw, 88px) }
 .hero-copy { width:52% }
-.hero-description { max-width:31rem }
+.hero-sub { max-width:34rem; line-height:1.3 }
 .hero-art { left:41% }
 .hero-art :is(img,canvas) { mask-image:linear-gradient(90deg, transparent, black 27%) }
-.hero-price { display:flex; align-items:center; gap:14px; margin-top:20px; max-width:29rem }
-.hero-price strong { color:var(--red); font:650 clamp(1.85rem,3.2vw,2.65rem)/1 var(--display); white-space:nowrap }
-.hero-price p { border-left:1px solid var(--line); padding-left:14px; font-size:.83rem }
+.hero-price { margin-top:20px; color:var(--red); font:650 clamp(1.85rem,3.2vw,2.65rem)/1 var(--display); white-space:nowrap }
 
 .v2-heading { margin-bottom:clamp(16px,2.6vw,31px); max-width:55rem }
 .v2-heading > p:not(.eyebrow) { margin-top:12px; max-width:49rem }
@@ -20,11 +18,12 @@
 }
 .curiosity-card { transition:transform .25s, box-shadow .25s }
 .curiosity-card:hover { transform:translateY(-3px); box-shadow:0 6px 10px #4e362324 }
-.curiosity-card svg {
-  width:clamp(82px,9vw,126px); height:auto; display:block; margin-bottom:12px;
-  fill:none; stroke:#554841; stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round;
+.curiosity-art {
+  width:100%; height:auto; aspect-ratio:2.48; object-fit:contain; margin-bottom:10px;
+  mask-image:linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+             linear-gradient(to bottom, transparent, #000 5%, #000 89%, transparent);
+  mask-composite:intersect;
 }
-.curiosity-card svg .accent { stroke:var(--red); stroke-width:1.65 }
 .curiosity-card p,.audience-grid p,.optional-grid p,.optional-grid blockquote { margin:8px 0 0 }
 .audience-grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
 .audience-grid article { grid-column:span 2 }
@@ -58,6 +57,16 @@
 .program-topics p { margin:4px 0 0; font-size:.95rem }
 .program-source { margin-top:12px }
 .system-label { margin-bottom:10px }
+.diagram-panel { container-type:inline-size }
+.diagram { width:100% }
+.diagram .node { overflow-wrap:anywhere }
+
+@container (max-width: 380px) {
+  .diagram .node { max-width:40% }
+  .diagram :is(.node-2,.node-3,.node-4) { left:auto; right:2%; transform:translateY(-50%) }
+  .diagram :is(.node-6,.node-7,.node-8) { left:2%; transform:translateY(-50%) }
+  .diagram .node-5 { max-width:74% }
+}
 .system-theory { border-top:1px solid var(--line) }
 .system-theory summary { padding-block:10px }
 .system-theory p { margin-top:0 }
@@ -118,6 +127,8 @@
 }
 
 @media (max-width:760px) {
+  .system-detail { grid-template-columns:1fr }
+
   .hero-copy { width:100% }
   .hero-art { position:relative; inset:auto; height:auto; aspect-ratio:1.77; border-radius:14px }
   .hero-art :is(img,canvas) { mask-image:none; object-position:50% 46% }
@@ -153,8 +164,12 @@
   .v2-tuition .checkout-actions .button { min-height:44px; font-size:.91rem }
 }
 
+@media (max-width:480px) {
+  .curiosity-grid { grid-template-columns:1fr }
+}
+
 @media (max-width:370px) {
-  .curiosity-grid,.audience-grid,.optional-grid,.platform-layout > ul { grid-template-columns:1fr }
+  .audience-grid,.optional-grid,.platform-layout > ul { grid-template-columns:1fr }
   .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .metrics .icon { width:22px; height:22px }
   .metrics strong { font-size:1.02rem }
