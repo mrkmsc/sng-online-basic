@@ -12,10 +12,8 @@
   canvas.hidden = true;
   canvas.setAttribute('aria-hidden', 'true');
 
-  let context, source, area, position, frameTimer;
-  let lastMove = 0;
+  let context, source, area;
   let paintedFrame = null;
-  let returning = false;
   const frames = new Map();
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -58,14 +56,14 @@
     return [x, y];
   }
 
-  function makeFrame(pose, amount) {
+  function makeFrame(pose) {
     const { width, height, scale } = area;
     const pixels = source.data;
     const output = context.createImageData(width, height);
     const data = output.data;
     data.set(pixels);
-    const slide = pose * 3.4 * amount;
-    const lift = (-19 + 0.32 * pose ** 2 + pose * 0.36) * amount;
+    const slide = pose * 3.4;
+    const lift = -19 + 0.32 * pose ** 2 + pose * 0.36;
 
     for (let col = 0; col < width; col++) {
       const x = patch.left + col / scale;
@@ -117,42 +115,17 @@
     return output;
   }
 
-  function paint(pose, amount = 1) {
-    const key = `${pose}:${amount}`;
-    if (!frames.has(key)) frames.set(key, makeFrame(pose, amount));
-    context.putImageData(frames.get(key), area.x, area.y);
+  function paint(pose) {
+    if (pose === paintedFrame) return;
+    if (!frames.has(pose)) frames.set(pose, makeFrame(pose));
+    context.putImageData(frames.get(pose), area.x, area.y);
     canvas.hidden = false;
+    paintedFrame = pose;
   }
 
   function stop() {
-    clearInterval(frameTimer);
-    frameTimer = undefined;
-    position = undefined;
     paintedFrame = null;
-    returning = false;
     canvas.hidden = true;
-  }
-
-  function tick() {
-    if (position === undefined) {
-      if (!returning && paintedFrame !== null) {
-        returning = true;
-        paint(paintedFrame, 0.5);
-      } else {
-        stop();
-      }
-      return;
-    }
-
-    const elapsed = performance.now() - lastMove;
-    const idle = elapsed > 260 ? 1.45 * Math.sin((elapsed - 260) / 230) : 0;
-    const target = Math.round(clamp(position + idle, -5, 5));
-    const next = paintedFrame === null
-      ? target
-      : paintedFrame + clamp(target - paintedFrame, -2, 2);
-    if (next !== paintedFrame || returning) paint(next);
-    paintedFrame = next;
-    returning = false;
   }
 
   figure.addEventListener('pointermove', (event) => {
@@ -163,19 +136,15 @@
       if (!prepareImage()) return;
     }
     if (!context.isPointInPath(arm, x, y)) {
-      position = undefined;
+      stop();
       return;
     }
 
-    position = clamp((x - 307) / (535 - 307) * 10 - 5, -5, 5);
-    lastMove = performance.now();
-    if (frameTimer === undefined) {
-      tick();
-      frameTimer = setInterval(tick, 85);
-    }
+    const pose = Math.round(clamp((x - 307) / (535 - 307) * 10 - 5, -5, 5));
+    paint(pose);
   });
 
-  figure.addEventListener('pointerleave', () => { position = undefined; });
+  figure.addEventListener('pointerleave', stop);
   figure.addEventListener('pointercancel', stop);
   reducedMotion.addEventListener('change', stop);
   window.addEventListener('blur', stop);
