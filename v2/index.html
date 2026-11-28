@@ -13,12 +13,19 @@
 <meta property="og:url" content="https://mrkmsc.github.io/sng-online-basic/v2/">
 <meta property="og:image" content="https://mrkmsc.github.io/sng-online-basic/hero.jpg">
 <meta property="og:image:alt" content="Иллюстрация демонстрации гипноза">
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded');</script>
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="preload" href="../oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../site.css?v=8">
-<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded');</script>
-<link rel="stylesheet" href="v2.css?v=6">
+<link rel="stylesheet" href="v2.css?v=8">
 <link rel="stylesheet" href="contact-widget.css">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      imagesrcset="illustrations/optimized/hero-480.webp 480w, illustrations/optimized/hero-720.webp 720w, illustrations/optimized/hero-960.webp 960w, illustrations/optimized/hero-1440.webp 1440w"
+      imagesizes="(max-width: 600px) calc(100vw - 32px), (max-width: 760px) calc(100vw - 8.6vw), (max-width: 1512px) max(720px, 58vw), calc(50vw + 122px)">
+<link rel="modulepreload" href="program.js?v=3">
+<link rel="modulepreload" href="options.js">
+<link rel="modulepreload" href="contact-widget.js?v=2">
+<link rel="modulepreload" href="contact-config.js?v=2">
 <script src="v2.js?v=8" type="module"></script>
 <script src="../hero-motion.js?v=3" defer></script>
 </head>
@@ -30,7 +37,7 @@
 <svg viewBox="0 0 42 42" aria-hidden="true"><ellipse cx="21" cy="21" rx="15" ry="18" transform="rotate(-29 21 21)"/><ellipse cx="21" cy="21" rx="15" ry="18" transform="rotate(47 21 21)"/><ellipse cx="21" cy="21" rx="15" ry="18" transform="rotate(103 21 21)"/></svg><strong>СНГ</strong><span>Русский Радикальный<br>Гипноз</span></a>
 <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navigation" hidden><span></span>Меню</button>
 <nav class="nav" id="navigation" aria-label="Навигация по курсу">
-<a href="#video">Видео</a><a href="#program">Программа</a><a href="#platform">Кабинет</a><a href="#free">Бесплатно</a><a href="#faq">Вопросы</a>
+<a href="#video">Видео</a><a href="#program">Программа</a><a href="#method-videos">Отзывы</a><a href="#platform">Кабинет</a><a href="#free">Бесплатно</a><a href="#faq">Вопросы</a>
 </nav>
 <div class="header-actions">
 <a class="header-phone" href="tel:+74954193315">8 (495) 419-33-15</a>
@@ -47,7 +54,9 @@
 <div class="actions"><a class="button button-red" href="#tuition">Начать обучение</a><a class="button button-plain" href="#video"><span class="triangle" aria-hidden="true"></span> Посмотреть гипноз в действии</a></div>
 <p class="hero-price">20 000 ₽</p>
 </div>
-<figure class="hero-art"><img src="../hero.jpg" width="1440" height="960" fetchpriority="high" alt="Стилизованная сцена демонстрации гипноза на фоне научных схем"></figure>
+<figure class="hero-art"><img src="illustrations/optimized/hero-1440.webp"
+  srcset="illustrations/optimized/hero-480.webp 480w, illustrations/optimized/hero-720.webp 720w, illustrations/optimized/hero-960.webp 960w, illustrations/optimized/hero-1440.webp 1440w"
+  sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 760px) calc(100vw - 8.6vw), (max-width: 1512px) max(720px, 58vw), calc(50vw + 122px)" width="1440" height="960" fetchpriority="high" alt="Стилизованная сцена демонстрации гипноза на фоне научных схем"></figure>
 </section>
 <section class="metrics" aria-label="Основные параметры курса">
 <div><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m13 10 9 6-9 6z"/></svg><p><strong>20 акк. часов</strong><span>видеоматериалов</span></p></div>
@@ -59,27 +68,39 @@
 <div class="v2-heading"><h2 id="curiosity-title">Гипноз гораздо интереснее, чем принято думать</h2><p>Что происходит с восприятием человека под гипнозом? Как слова могут вызывать ощущения и образы? Почему одни методы гипнотизации занимают несколько минут, а другие — всего несколько секунд?</p></div>
 <div class="curiosity-grid">
 <article class="curiosity-card">
-<img class="curiosity-art" src="illustrations/gestures.webp" width="500" height="192" alt="" loading="lazy" decoding="async">
+<img class="curiosity-art" src="illustrations/optimized/gestures-500.webp"
+    srcset="illustrations/optimized/gestures-320.webp 320w, illustrations/optimized/gestures-500.webp 500w"
+    sizes="auto, (max-width: 600px) calc(50vw - 47px), (max-width: 760px) 40vw, min(26vw, 405px)" width="500" height="192" alt="" loading="lazy" fetchpriority="low" decoding="async">
 <h3>Можно ли гипнотизировать без слов?</h3><p>Как жесты и движения используются в процессе гипнотизации.</p>
 </article>
 <article class="curiosity-card">
-<img class="curiosity-art" src="illustrations/instant.webp" width="500" height="192" alt="" loading="lazy" decoding="async">
+<img class="curiosity-art" src="illustrations/optimized/instant-500.webp"
+    srcset="illustrations/optimized/instant-320.webp 320w, illustrations/optimized/instant-500.webp 500w"
+    sizes="auto, (max-width: 600px) calc(50vw - 47px), (max-width: 760px) 40vw, min(26vw, 405px)" width="500" height="192" alt="" loading="lazy" fetchpriority="low" decoding="async">
 <h3>Как работает мгновенный гипноз?</h3><p>Что может привести к резкому изменению состояния внимания?</p>
 </article>
 <article class="curiosity-card">
-<img class="curiosity-art" src="illustrations/voice.webp" width="500" height="192" alt="" loading="lazy" decoding="async">
+<img class="curiosity-art" src="illustrations/optimized/voice-500.webp"
+    srcset="illustrations/optimized/voice-320.webp 320w, illustrations/optimized/voice-500.webp 500w"
+    sizes="auto, (max-width: 600px) calc(50vw - 47px), (max-width: 760px) 40vw, min(26vw, 405px)" width="500" height="192" alt="" loading="lazy" fetchpriority="low" decoding="async">
 <h3>Что делает голос гипнотизёра особенным?</h3><p>Как интонация, ритм, паузы и построение речи участвуют в гипнотическом процессе.</p>
 </article>
 <article class="curiosity-card">
-<img class="curiosity-art" src="illustrations/gaze.webp" width="500" height="202" alt="" loading="lazy" decoding="async">
+<img class="curiosity-art" src="illustrations/optimized/gaze-500.webp"
+    srcset="illustrations/optimized/gaze-320.webp 320w, illustrations/optimized/gaze-500.webp 500w"
+    sizes="auto, (max-width: 600px) calc(50vw - 47px), (max-width: 760px) 40vw, min(26vw, 405px)" width="500" height="202" alt="" loading="lazy" fetchpriority="low" decoding="async">
 <h3>Как работает гипноз взглядом?</h3><p>Как зрительное внимание и контакт используются в техниках гипнотизации.</p>
 </article>
 <article class="curiosity-card">
-<img class="curiosity-art" src="illustrations/suggestion.webp" width="500" height="175" alt="" loading="lazy" decoding="async">
+<img class="curiosity-art" src="illustrations/optimized/suggestion-500.webp"
+    srcset="illustrations/optimized/suggestion-320.webp 320w, illustrations/optimized/suggestion-500.webp 500w"
+    sizes="auto, (max-width: 600px) calc(50vw - 47px), (max-width: 760px) 40vw, min(26vw, 405px)" width="500" height="175" alt="" loading="lazy" fetchpriority="low" decoding="async">
 <h3>Почему одни люди легче реагируют на внушения?</h3><p>Что такое восприимчивость к внушению и почему реакции людей различаются.</p>
 </article>
 <article class="curiosity-card">
-<img class="curiosity-art" src="illustrations/practices.webp" width="500" height="179" alt="" loading="lazy" decoding="async">
+<img class="curiosity-art" src="illustrations/optimized/practices-500.webp"
+    srcset="illustrations/optimized/practices-320.webp 320w, illustrations/optimized/practices-500.webp 500w"
+    sizes="auto, (max-width: 600px) calc(50vw - 47px), (max-width: 760px) 40vw, min(26vw, 405px)" width="500" height="179" alt="" loading="lazy" fetchpriority="low" decoding="async">
 <h3>Где мы сталкиваемся с гипнозом и внушением?</h3><p>Как внимание и внушение проявляются в общении, психологических практиках и ритуалах.</p>
 </article>
 </div>
@@ -88,7 +109,10 @@
 <div class="v2-heading"><h2 id="video-title">Увидеть. Понять. Научиться.</h2><p>Начните с демонстрации невербального гипноза. Ниже — три ролика о том, как гипноз связан с другими практиками и где встречается.</p></div>
 <figure class="video video-lead video-feature">
   <div class="video-cover video-cover-secondary video-cover-gesture">
-    <img src="illustrations/gestures.webp" width="500" height="192" loading="lazy" decoding="async" alt="">
+    <img src="illustrations/optimized/video-diana-816.webp"
+    srcset="illustrations/optimized/video-diana-408.webp 408w, illustrations/optimized/video-diana-816.webp 816w, illustrations/optimized/video-diana-1224.webp 1224w, illustrations/optimized/video-diana-1632.webp 1632w"
+    sizes="(max-width: 600px) calc(100vw - 34px), (max-width: 680px) calc(91.4vw - 2px), min(53vw, 775px)"
+    width="1632" height="964" loading="lazy" fetchpriority="low" decoding="async" alt="">
     <span class="video-duration">6:00</span>
     <button type="button" aria-label="Воспроизвести «Невербальный гипноз. «Танец силы»»" hidden><span aria-hidden="true"></span></button>
     <template><div class="video-frame"><iframe title="Невербальный гипноз. «Танец силы»" src="https://vkvideo.ru/video_ext.php?oid=-197437417&amp;id=456239017&amp;hd=2&amp;autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></template>
@@ -99,7 +123,9 @@
 <div class="video-pair video-picks">
 <figure class="video video-lead">
  <div class="video-cover">
-  <img src="../psychopractices-map.jpg?v=2" width="1671" height="941" loading="lazy" decoding="async" alt="В центре карты гипноз. Вокруг него НЛП, эзотерика, энергопрактики, эмоционально-образные модели психотерапии, тета-хилинг, телесные практики, шаманизм и медитации.">
+  <img src="illustrations/optimized/psychopractices-map-840.webp"
+    srcset="illustrations/optimized/psychopractices-map-480.webp 480w, illustrations/optimized/psychopractices-map-840.webp 840w, illustrations/optimized/psychopractices-map-1320.webp 1320w"
+    sizes="auto, (max-width: 680px) 92vw, min(30vw, 442px)" width="1671" height="941" loading="lazy" fetchpriority="low" decoding="async" alt="В центре карты гипноз. Вокруг него НЛП, эзотерика, энергопрактики, эмоционально-образные модели психотерапии, тета-хилинг, телесные практики, шаманизм и медитации.">
   <button type="button" aria-label="Воспроизвести видео «Гипноз и другие психопрактики»" hidden><span aria-hidden="true"></span></button>
   <template><div class="video-frame"><iframe title="Гипноз и другие психопрактики" src="https://vkvideo.ru/video_ext.php?oid=-179857931&amp;id=456239168&amp;hd=2&amp;autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></template>
  </div>
@@ -107,14 +133,18 @@
 </figure>
 <figure class="video">
  <div class="video-cover video-cover-poster">
-  <img src="illustrations/video-sects.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
+  <img src="illustrations/video-sects.webp"
+    srcset="illustrations/optimized/video-sects-480.webp 480w, illustrations/optimized/video-sects-720.webp 720w, illustrations/video-sects.webp 960w"
+    sizes="auto, (max-width: 680px) 92vw, min(30vw, 442px)" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="">
   <button type="button" aria-label="Воспроизвести видео «Применение неформального гипноза в сектах»" hidden><span aria-hidden="true"></span></button>
   <template><div class="video-frame"><iframe title="Применение неформального гипноза в сектах" src="https://vkvideo.ru/video_ext.php?oid=-179857931&amp;id=456239185&amp;hd=2&amp;autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></template>
  </div>
  <figcaption><h3>Применение неформального гипноза в сектах</h3><p>Сравнение примеров гипнотизации на тренингах, в гипнотерапии и в сектантских практиках.</p><a href="https://vkvideo.ru/video-179857931_456239185" target="_blank" rel="noopener noreferrer">Открыть в VK Видео <span aria-hidden="true">↗</span></a></figcaption></figure>
 <figure class="video">
   <div class="video-cover video-cover-poster">
-    <img src="illustrations/video-exhibition.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
+    <img src="illustrations/video-exhibition.webp"
+    srcset="illustrations/optimized/video-exhibition-480.webp 480w, illustrations/optimized/video-exhibition-720.webp 720w, illustrations/video-exhibition.webp 960w"
+    sizes="auto, (max-width: 680px) 92vw, min(30vw, 442px)" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="">
     <span class="video-duration">3:08</span>
     <button type="button" aria-label="Воспроизвести «Гипнооргазм. Фантастика. Выставка»" hidden><span aria-hidden="true"></span></button>
     <template><div class="video-frame"><iframe title="Гипнооргазм. Фантастика. Выставка" src="https://vkvideo.ru/video_ext.php?oid=-179857931&amp;id=456239784&amp;hd=2&amp;autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></template>
@@ -150,7 +180,9 @@
 <h3>Посмотрите один из подходов</h3>
 <figure class="video">
   <div class="video-cover video-cover-poster">
-    <img src="illustrations/video-elman.webp" width="960" height="540" loading="lazy" decoding="async" alt="">
+    <img src="illustrations/video-elman.webp"
+    srcset="illustrations/optimized/video-elman-480.webp 480w, illustrations/optimized/video-elman-720.webp 720w, illustrations/video-elman.webp 960w"
+    sizes="auto, (max-width: 680px) 92vw, min(47vw, 440px)" width="960" height="540" loading="lazy" fetchpriority="low" decoding="async" alt="">
     <span class="video-duration">2:21</span>
     <button type="button" aria-label="Воспроизвести «Элмановский гипноз по системе СНГ»" hidden><span aria-hidden="true"></span></button>
     <template><div class="video-frame"><iframe title="Элмановский гипноз по системе СНГ" src="https://vkvideo.ru/video_ext.php?oid=-179857931&amp;id=456239512&amp;hd=2&amp;autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></template>
@@ -167,7 +199,9 @@
 </section>
 <section class="section system" id="system" aria-labelledby="system-title">
 <p class="eyebrow system-label">Система Неформальной Гипнотизации</p>
-<div class="system-banner"><div class="engraving"><img src="../engraving.jpg" width="660" height="440" loading="lazy" alt=""></div><h2 id="system-title"><em>Система,</em><br>а не совокупность техник</h2><p>Можно освоить отдельные техники и всё ещё не понимать, почему они работают. СНГ помогает увидеть связи между методами через внимание, мышление, восприятие и внушение.</p></div>
+<div class="system-banner"><div class="engraving"><img src="illustrations/optimized/engraving-660.webp"
+    srcset="illustrations/optimized/engraving-360.webp 360w, illustrations/optimized/engraving-660.webp 660w"
+    sizes="auto, (max-width: 600px) min(40vw, 220px), min(28vw, 380px)" width="660" height="440" loading="lazy" fetchpriority="low" decoding="async" alt=""></div><h2 id="system-title"><em>Система,</em><br>а не совокупность техник</h2><p>Можно освоить отдельные техники и всё ещё не понимать, почему они работают. СНГ помогает увидеть связи между методами через внимание, мышление, восприятие и внушение.</p></div>
 <div class="system-detail" id="method">
 <div class="diagram-panel">
 <div class="diagram" role="img" aria-label="Восемь направлений курса образуют учебную схему вокруг СНГ">
@@ -183,7 +217,9 @@
 <div class="video-pair video-picks">
 <figure class="video">
   <div class="video-cover video-cover-poster">
-    <img src="illustrations/review-afanasiev.webp" width="800" height="450" loading="lazy" decoding="async" alt="">
+    <img src="illustrations/review-afanasiev.webp"
+    srcset="illustrations/optimized/review-afanasiev-480.webp 480w, illustrations/review-afanasiev.webp 800w"
+    sizes="auto, (max-width: 680px) 92vw, min(30vw, 442px)" width="800" height="450" loading="lazy" fetchpriority="low" decoding="async" alt="">
     <span class="video-duration">4:24</span>
     <button type="button" aria-label="Воспроизвести «Борис Афанасьев об обучении по системе СНГ»" hidden><span aria-hidden="true"></span></button>
     <template><div class="video-frame"><iframe title="Борис Афанасьев об обучении по системе СНГ" src="https://vkvideo.ru/video_ext.php?oid=-179857931&amp;id=456239258&amp;hd=2&amp;autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></template>
@@ -192,7 +228,9 @@
 </figure>
 <figure class="video">
   <div class="video-cover video-cover-poster">
-    <img src="illustrations/review-bachinskaya.webp" width="800" height="450" loading="lazy" decoding="async" alt="">
+    <img src="illustrations/review-bachinskaya.webp"
+    srcset="illustrations/optimized/review-bachinskaya-480.webp 480w, illustrations/review-bachinskaya.webp 800w"
+    sizes="auto, (max-width: 680px) 92vw, min(30vw, 442px)" width="800" height="450" loading="lazy" fetchpriority="low" decoding="async" alt="">
     <span class="video-duration">6:07</span>
     <button type="button" aria-label="Воспроизвести «Оксана Бачинская о системе СНГ»" hidden><span aria-hidden="true"></span></button>
     <template><div class="video-frame"><iframe title="Оксана Бачинская о системе СНГ" src="https://vkvideo.ru/video_ext.php?oid=-179857931&amp;id=456239181&amp;hd=2&amp;autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></template>
@@ -201,7 +239,9 @@
 </figure>
 <figure class="video">
   <div class="video-cover video-cover-poster">
-    <img src="illustrations/review-lama.webp" width="800" height="450" loading="lazy" decoding="async" alt="">
+    <img src="illustrations/review-lama.webp"
+    srcset="illustrations/optimized/review-lama-480.webp 480w, illustrations/review-lama.webp 800w"
+    sizes="auto, (max-width: 680px) 92vw, min(30vw, 442px)" width="800" height="450" loading="lazy" fetchpriority="low" decoding="async" alt="">
     <span class="video-duration">4:17</span>
     <button type="button" aria-label="Воспроизвести «Буддийский лама о системе СНГ»" hidden><span aria-hidden="true"></span></button>
     <template><div class="video-frame"><iframe title="Буддийский лама о системе СНГ" src="https://vkvideo.ru/video_ext.php?oid=-179857931&amp;id=456239186&amp;hd=2&amp;autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></template>
@@ -224,7 +264,7 @@
       <p>Занятия курса</p>
       <picture>
         <source media="(max-width: 600px)" srcset="platform-nav-small.webp" width="520" height="172">
-        <img src="platform-nav.webp" width="520" height="364" loading="lazy" decoding="async" alt="Фрагмент реального кабинета: введение, классический, элмановский и эриксоновский гипноз">
+        <img src="platform-nav.webp" width="520" height="364" loading="lazy" fetchpriority="low" decoding="async" alt="Фрагмент реального кабинета: введение, классический, элмановский и эриксоновский гипноз">
       </picture>
     </div>
     <div class="platform-lesson">
@@ -272,7 +312,7 @@
 <ul class="feature-list"><li>20 акк. часов видеоматериалов</li><li>Восемь направлений гипнотизации</li><li>Более 20 тематических занятий</li><li>Изучение механизмов гипноза</li><li>Отдельный раздел практических техник</li><li>Авторская методология СНГ</li><li>Дополнительные учебные материалы</li><li>Доступ к образовательной платформе</li><li data-community-benefit hidden>Закрытый чат участников курса</li></ul></div>
 <div class="offer-purchase"><p class="offer-price">20 000 ₽</p>
 <p class="offer-credit">Эта сумма учитывается при оплате соответствующего очного тренинга школы.</p>
-<div class="checkout-actions"><a class="button button-light" data-checkout="full" href="https://psy-sng.ru/online-bazoviy?checkout=1#rec511571703" target="_blank" rel="noopener">Начать обучение</a><a class="button button-outline" data-checkout="installment" href="https://psy-sng.ru/online-bazoviy?checkout=1#rec511571703" target="_blank" rel="noopener">Рассрочка 0%</a><a class="button button-outline question-cta" href="https://psy-sng.ru/#rec519083139" target="_blank" rel="noopener" data-question="payment">Задать вопрос перед оплатой</a></div>
+<div class="checkout-actions"><a class="button button-light" data-checkout="full" href="https://psy-sng.ru/online-bazoviy?checkout=1#sng-basic-v2-order" target="_blank" rel="noopener">Начать обучение</a><a class="button button-outline" data-checkout="installment" href="https://psy-sng.ru/online-bazoviy?checkout=1#rec511571703" target="_blank" rel="noopener">Рассрочка 0%</a><a class="button button-outline question-cta" href="https://psy-sng.ru/#rec519083139" target="_blank" rel="noopener" data-question="payment">Задать вопрос перед оплатой</a></div>
 </div>
 </section>
 <section class="section faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Частые вопросы</h2><div>

@@ -1,17 +1,12 @@
 <!--
   Вставьте весь фрагмент в один блок T123 на отдельной странице V2, опубликованной
   на psy-sng.ru или www.psy-sng.ru. Оставьте штатный блок полной оплаты и корзину ST100.
-  Код ищет кнопку по названию курса и цене 20 000 ₽, поэтому ID при копировании
-  могут измениться. Рассрочка открывает форму Т-Банка с настройками ниже.
+  Кнопка полной оплаты использует заказ из ссылки sng-basic-v2-order. Рассрочка ведёт на действующую форму школы.
   Скопируйте на эту же страницу нативную форму T702 с линкхуком #popup:vopros
-  и сохраните настроенный приём заявок. Все кнопки вопросов открывают эту форму.
-  Виджет отправляет цели sng_v2_contact_telegram,
+  и сохраните настроенный приём заявок. При наличии подключите отдельную форму
+  #popup:vopros_before_pay. Виджет отправляет цели sng_v2_contact_telegram,
   sng_v2_contact_vk и sng_v2_contact_max в существующий счётчик Яндекс Метрики.
--->
-<div id="sng-basic-v2-embed">
-  <p id="sng-basic-v2-fallback"><a href="https://mrkmsc.github.io/sng-online-basic/v2/" target="_blank" rel="noopener">Открыть базовый онлайн-курс в отдельной вкладке</a></p>
-</div>
-<style>
+--> <div id="sng-basic-v2-embed">   <p hidden><a id="sng-basic-v2-order" href='#order:Видеокурс "Все Виды Гипноза Онлайн"=20000'>Начать обучение</a></p>  <p id="sng-basic-v2-fallback"><a href="https://mrkmsc.github.io/sng-online-basic/v2/" target="_blank" rel="noopener">Открыть базовый онлайн-курс в отдельной вкладке</a></p> </div> <style>
   #sng-basic-v2-embed > iframe { display:block; width:100%; border:0; margin:0; padding:0; }
   #sng-basic-v2-embed > p { margin:1rem auto; text-align:center; }
   html.sng-contact-mounted .t898 { display:none !important; }
@@ -20,15 +15,22 @@
     width:100% !important; height:0 !important; overflow:hidden !important;
     visibility:hidden !important; pointer-events:none !important;
   }
-</style>
-<script>
+</style> <script>
 (() => {
   const base = new URL('https://mrkmsc.github.io/sng-online-basic/v2/');
   const course = document.getElementById('sng-basic-v2-embed');
   const allowedParents = new Set(['https://psy-sng.ru', 'https://www.psy-sng.ru']);
   const original = new URLSearchParams(location.search).has('checkout');
-  if (!course || original || !allowedParents.has(location.origin)) return;
+  if (!course || !allowedParents.has(location.origin)) return;
   const fallback = document.getElementById('sng-basic-v2-fallback');
+  const directPayment = document.getElementById('sng-basic-v2-order');
+  if (original) {
+    if (location.hash === '#' + directPayment.id) {
+      fallback.hidden = true;
+      directPayment.parentElement.hidden = false;
+    }
+    return;
+  }
   const source = new URL(base);
   source.searchParams.set('embed', '1');
   source.searchParams.set('parent', location.origin);
@@ -42,20 +44,13 @@
   frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
 
   const questionFallback = 'https://psy-sng.ru/#rec519083139';
-  const bankScriptUrl = 'https://forma.tinkoff.ru/static/onlineScript.js';
-  const installmentSettings = {
-    shopId: '8d03ed5d-b993-4b62-aa75-dd175a586398',
-    showcaseId: '49245c3a-975b-4510-b7aa-dadd3dc8e077',
-    demoFlow: 'sms', // Демонстрационный режим, как в исходной кнопке.
-    items: [{ name: 'Видеокурс по гипнозу', price: 20000, quantity: 1 }],
-    promoCode: 'installment_0_0_6_8,6',
-    sum: 20000
-  };
+  const questionHooks = { general: '#popup:vopros', payment: '#popup:vopros_before_pay' };
   let widget = null;
   let paymentArea = null;
 
-  function questionRecord() {
-    const popup = document.querySelector('.t702 .t-popup[data-tooltip-hook="#popup:vopros"]');
+  function questionRecord(kind) {
+    const specific = document.querySelector('.t702 .t-popup[data-tooltip-hook="' + questionHooks[kind] + '"]');
+    const popup = specific || document.querySelector('.t702 .t-popup[data-tooltip-hook="#popup:vopros"]');
     return popup?.closest('[data-record-type="702"]')?.id.match(/^rec(\d+)$/)?.[1];
   }
 
@@ -63,17 +58,16 @@
     frame.contentWindow?.postMessage({
       channel: 'sng-basic-v2', type: 'init',
       checkout: Boolean(paymentControl()),
-      installment: typeof window.tinkoff?.create === 'function',
-      questions: questionRecord() ? ['general', 'payment'] : [],
+      questions: Object.keys(questionHooks).filter(questionRecord),
       widget: Boolean(widget)
     }, base.origin);
   }
 
   function paymentControl() {
-    const order = '#order:Онлайн курс по гипнозу БАЗОВЫЙ=20000';
-    const selector = 'a[href="' + order + '"]';
+    const order = directPayment.getAttribute('href');
+    const selector = 'a[href="' + CSS.escape(order) + '"]:not(#sng-basic-v2-order)';
     const control = document.querySelector('#rec511571703 ' + selector) ||
-      document.querySelector(selector);
+      document.querySelector(selector) || directPayment;
     const carts = document.querySelectorAll('[data-record-type="706"]');
     const cart = document.querySelector('#rec813339612[data-record-type="706"]') ||
       (carts.length === 1 ? carts[0] : null);
@@ -106,9 +100,9 @@
         behavior: reduced ? 'auto' : 'smooth' });
     }
     if (type === 'dismiss-contact') widget?.dismiss();
-    if (type === 'question' && ['general', 'payment'].includes(event.data.kind)) {
+    if (type === 'question' && Object.hasOwn(questionHooks, event.data.kind)) {
       widget?.dismiss();
-      const record = questionRecord();
+      const record = questionRecord(event.data.kind);
       if (record && typeof window.t702_showPopup === 'function') {
         window.t702_showPopup(record);
         window.t_popup__resizePopup?.(record);
@@ -120,26 +114,10 @@
       widget?.dismiss();
       paymentControl()?.click();
     }
-    if (type === 'checkout' && event.data.kind === 'installment') {
-      widget?.dismiss();
-      if (typeof window.tinkoff?.create === 'function') window.tinkoff.create(installmentSettings);
-    }
   });
   frame.addEventListener('load', init);
   frame.src = source.href;
   course.prepend(frame);
-
-  if (typeof window.tinkoff?.create !== 'function') {
-    let bankScript = document.querySelector('script[src="' + bankScriptUrl + '"]');
-    if (bankScript) {
-      bankScript.addEventListener('load', init, { once:true });
-    } else {
-      bankScript = document.createElement('script');
-      bankScript.src = bankScriptUrl;
-      bankScript.addEventListener('load', init, { once:true });
-      document.head.append(bankScript);
-    }
-  }
 
   import(new URL('contact-widget.js?v=2', base).href).then(({ mountContactWidget }) => {
     const style = document.createElement('link');
