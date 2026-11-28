@@ -1,21 +1,23 @@
 <!--
   Вставьте весь фрагмент в один блок T123 на отдельной странице V2, опубликованной
-  на psy-sng.ru или www.psy-sng.ru. Оставьте штатный блок полной оплаты и корзину ST100.
-  Кнопка полной оплаты использует заказ из ссылки sng-basic-v2-order. Рассрочка ведёт на действующую форму школы.
+  на psy-sng.ru или www.psy-sng.ru. Оставьте одну корзину ST100 с открытием при добавлении товара.
+  Полная оплата использует локальную ссылку заказа, как на странице Harmony.
+  Рассрочка ведёт на действующую форму школы.
   Скопируйте на эту же страницу нативную форму T702 с линкхуком #popup:vopros
   и сохраните настроенный приём заявок. При наличии подключите отдельную форму
   #popup:vopros_before_pay. Виджет отправляет цели sng_v2_contact_telegram,
   sng_v2_contact_vk и sng_v2_contact_max в существующий счётчик Яндекс Метрики.
---> <div id="sng-basic-v2-embed">   <p hidden><a id="sng-basic-v2-order" href='#order:Видеокурс "Все Виды Гипноза Онлайн"=20000'>Начать обучение</a></p>  <p id="sng-basic-v2-fallback"><a href="https://mrkmsc.github.io/sng-online-basic/v2/" target="_blank" rel="noopener">Открыть базовый онлайн-курс в отдельной вкладке</a></p> </div> <style>
+-->
+<div id="sng-basic-v2-embed">
+  <p hidden><a id="sng-basic-v2-order" href="#order:Онлайн-курс «Все виды гипноза»=20000">Начать обучение</a></p>
+  <p id="sng-basic-v2-fallback"><a href="https://mrkmsc.github.io/sng-online-basic/v2/" target="_blank" rel="noopener">Открыть базовый онлайн-курс в отдельной вкладке</a></p>
+</div>
+<style>
   #sng-basic-v2-embed > iframe { display:block; width:100%; border:0; margin:0; padding:0; }
   #sng-basic-v2-embed > p { margin:1rem auto; text-align:center; }
   html.sng-contact-mounted .t898 { display:none !important; }
-  html.sng-basic-v2-embedded .sng-basic-v2-payment-source {
-    position:fixed !important; top:0 !important; left:-200vw !important;
-    width:100% !important; height:0 !important; overflow:hidden !important;
-    visibility:hidden !important; pointer-events:none !important;
-  }
-</style> <script>
+</style>
+<script>
 (() => {
   const base = new URL('https://mrkmsc.github.io/sng-online-basic/v2/');
   const course = document.getElementById('sng-basic-v2-embed');
@@ -24,6 +26,8 @@
   if (!course || !allowedParents.has(location.origin)) return;
   const fallback = document.getElementById('sng-basic-v2-fallback');
   const directPayment = document.getElementById('sng-basic-v2-order');
+  // Tilda reads the local #order link in its delegated click handler.
+  directPayment.addEventListener('click', (event) => event.preventDefault());
   if (original) {
     if (location.hash === '#' + directPayment.id) {
       fallback.hidden = true;
@@ -57,21 +61,23 @@
   function init() {
     frame.contentWindow?.postMessage({
       channel: 'sng-basic-v2', type: 'init',
-      checkout: Boolean(paymentControl()),
+      checkout: cartReady(),
       questions: Object.keys(questionHooks).filter(questionRecord),
       widget: Boolean(widget)
     }, base.origin);
   }
 
-  function paymentControl() {
-    const order = directPayment.getAttribute('href');
-    const selector = 'a[href="' + CSS.escape(order) + '"]:not(#sng-basic-v2-order)';
-    const control = document.querySelector('#rec511571703 ' + selector) ||
-      document.querySelector(selector) || directPayment;
-    const carts = document.querySelectorAll('[data-record-type="706"]');
-    const cart = document.querySelector('#rec813339612[data-record-type="706"]') ||
-      (carts.length === 1 ? carts[0] : null);
-    return control && cart ? control : null;
+  function cartReady() {
+    return Array.isArray(window.tcart?.products) &&
+      document.querySelector('[data-record-type="706"] .t706') !== null;
+  }
+
+  function announceCart(attempts = 0) {
+    if (cartReady()) {
+      init();
+    } else if (attempts < 120) {
+      setTimeout(() => announceCart(attempts + 1), 250);
+    }
   }
 
   window.addEventListener('message', (event) => {
@@ -86,13 +92,6 @@
         widget?.reposition();
       }
       fallback.hidden = true;
-      const sourceBlock = paymentControl()?.closest('.t-rec');
-      if (sourceBlock && !sourceBlock.contains(course)) {
-        document.documentElement.classList.add('sng-basic-v2-embedded');
-        sourceBlock.classList.add('sng-basic-v2-payment-source');
-        sourceBlock.setAttribute('aria-hidden', 'true');
-        sourceBlock.inert = true;
-      }
     }
     if (type === 'anchor' && Number.isInteger(offset) && offset >= 0 && offset <= Number(frame.height)) {
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -110,12 +109,15 @@
         location.assign(questionFallback);
       }
     }
-    if (type === 'checkout' && event.data.kind === 'full') {
+    if (type === 'checkout' && event.data.kind === 'full' && cartReady()) {
       widget?.dismiss();
-      paymentControl()?.click();
+      directPayment.click();
     }
   });
-  frame.addEventListener('load', init);
+  frame.addEventListener('load', () => {
+    init();
+    if (!cartReady()) announceCart();
+  }, { once:true });
   frame.src = source.href;
   course.prepend(frame);
 
