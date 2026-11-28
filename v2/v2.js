@@ -54,8 +54,8 @@ const paymentPanel = document.querySelector('.offer-purchase');
 if (!embedded) mountContactWidget({ getProtectedRect: () => paymentPanel.getBoundingClientRect() });
 if (embedded) {
   const page = document.getElementById('page');
+  const cartButton = paymentPanel.querySelector('.checkout-cart');
   let ready = false;
-  let checkout = false;
   let installment = false;
   let questions = [];
   let lastPayment = '';
@@ -85,7 +85,7 @@ if (embedded) {
     if (event.source !== window.parent || event.origin !== parentOrigin ||
         event.data?.channel !== 'sng-basic-v2' || event.data.type !== 'init') return;
     ready = true;
-    checkout = event.data.checkout === true;
+    cartButton.disabled = event.data.checkout !== true;
     installment = event.data.installment === true;
     questions = Array.isArray(event.data.questions) ? event.data.questions : [];
     document.documentElement.classList.toggle('sng-contact-mounted', event.data.widget === true);
@@ -105,6 +105,8 @@ if (embedded) {
     if (ready && event.key === 'Escape') send('dismiss-contact');
   });
 
+  cartButton.addEventListener('click', () => send('checkout', { kind: 'full' }));
+
   document.addEventListener('click', (event) => {
     if (!ready || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -116,10 +118,9 @@ if (embedded) {
       send('question', { kind: question });
       return;
     }
-    const paymentKind = link.dataset.checkout;
-    if ((checkout && paymentKind === 'full') || (installment && paymentKind === 'installment')) {
+    if (installment && link.dataset.checkout === 'installment') {
       event.preventDefault();
-      send('checkout', { kind: paymentKind });
+      send('checkout', { kind: 'installment' });
       return;
     }
     const hash = link.getAttribute('href');
