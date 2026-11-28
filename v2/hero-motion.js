@@ -68,8 +68,8 @@
     const pixels = source.data;
     const output = context.createImageData(width, height);
     const data = output.data;
-    const slide = pose * 0.48;
-    const lift = -4.5 + 0.07 * pose ** 2 + pose * 0.16;
+    const slide = pose * 0.65;
+    const lift = -6 + 0.09 * pose ** 2 + pose * 0.2;
 
     for (let col = 0; col < width; col++) {
       const x = patch.left + col / scale;
@@ -174,7 +174,7 @@
     }
 
     const elapsed = time - waveStart;
-    const strength = 1.3 * smoothstep(elapsed / 60) * (1 - smoothstep((idle - 28) / 212));
+    const strength = 4.2 * smoothstep(elapsed / 60) * (1 - smoothstep((idle - 28) / 212));
     const phase = elapsed * 0.022;
     const strip = Math.max(1, Math.round(3 * area.scale));
     waves.context.clearRect(0, 0, waves.overlay.width, waves.overlay.height);

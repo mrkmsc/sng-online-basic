@@ -135,6 +135,7 @@
 .v2-tuition .checkout-actions { padding:0; border:0 }
 .checkout-cart,.embedded .checkout-link { display:none }
 .embedded .checkout-cart { display:inline-flex; font-family:inherit; cursor:pointer }
+.checkout-cart.button-outline { background:transparent }
 .faq summary { font-size:1rem; padding-block:13px }
 .faq details p { font-size:.95rem }
 
