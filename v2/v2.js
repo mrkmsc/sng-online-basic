@@ -56,6 +56,7 @@ if (embedded) {
   const page = document.getElementById('page');
   let ready = false;
   let checkout = false;
+  let installment = false;
   let questions = [];
   let lastPayment = '';
   let resizeFrame = 0;
@@ -85,6 +86,7 @@ if (embedded) {
         event.data?.channel !== 'sng-basic-v2' || event.data.type !== 'init') return;
     ready = true;
     checkout = event.data.checkout === true;
+    installment = event.data.installment === true;
     questions = Array.isArray(event.data.questions) ? event.data.questions : [];
     document.documentElement.classList.toggle('sng-contact-mounted', event.data.widget === true);
     lastHeight = 0;
@@ -114,9 +116,10 @@ if (embedded) {
       send('question', { kind: question });
       return;
     }
-    if (checkout && link.dataset.checkout === 'full') {
+    const paymentKind = link.dataset.checkout;
+    if ((checkout && paymentKind === 'full') || (installment && paymentKind === 'installment')) {
       event.preventDefault();
-      send('checkout', { kind: link.dataset.checkout });
+      send('checkout', { kind: paymentKind });
       return;
     }
     const hash = link.getAttribute('href');
