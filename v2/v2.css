@@ -1,15 +1,22 @@
 /* V1 provides type, color, shell, hero art, controls and diagrams. */
-.header-actions { display:flex; flex:none; gap:8px }
+.header-actions { display:flex; align-items:center; flex:none; gap:8px }
 .header-actions .header-cta { margin-left:0 }
+.header-phone { font-size:.86rem; font-weight:650; white-space:nowrap }
 .header .nav { flex-wrap:wrap; justify-content:center; row-gap:6px }
 
-@media (max-width:860px) {
-  .header-actions { margin-left:auto }
-}
-@media (max-width:480px) {
+@media (max-width:1040px) {
   .header { flex-wrap:wrap; min-height:0; padding-block:8px }
   .header .nav-toggle:not([hidden]) { margin-left:auto }
-  .header-actions { order:4; width:100%; margin-left:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .header-actions { order:4; width:100%; justify-content:flex-end }
+}
+@media (max-width:480px) {
+  .header { display:grid; grid-template-columns:minmax(0,1fr) auto auto; column-gap:7px }
+  .header .nav-toggle:not([hidden]) { grid-area:1/3; gap:5px; padding-inline:8px }
+  .header-actions { display:contents }
+  .header-phone { grid-area:1/2; font-size:.78rem }
+  .header-actions .header-cta { white-space:normal }
+  .header-actions .button-red { grid-area:2/1/3/2 }
+  .header-actions .button-plain { grid-area:2/2/3/4 }
 }
 [hidden] { display:none !important }
 .section { margin-top:clamp(42px, 6vw, 88px) }
@@ -248,3 +255,13 @@
 }
 .video-cover-poster button span::before { border-left-width:clamp(12px,1.35vw,19px); border-block-width:clamp(7px,.8vw,11px) }
 .video-cover-poster button:hover span { background:rgb(28 24 23 / .72) }
+
+.sng-contact-mounted .checkout-actions {
+  margin-inline-end:max(0px,calc(98px + env(safe-area-inset-right,0px) - var(--sp) - clamp(19px,4vw,49px)));
+}
+.program-question a[href^="tel:"] { white-space:nowrap; font-weight:650 }
+@media (max-width:760px) {
+  .sng-contact-mounted .checkout-actions {
+    margin-inline-end:max(0px,calc(88px + env(safe-area-inset-right,0px) - var(--sp) - clamp(19px,4vw,49px)));
+  }
+}

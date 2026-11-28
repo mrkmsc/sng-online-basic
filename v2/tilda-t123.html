@@ -1,10 +1,17 @@
-<!-- Вставьте в один блок T123 на отдельной странице Тильды для V2. Оставьте на странице штатный блок оплаты и корзину. -->
+<!--
+  Вставьте в один T123 на отдельной странице V2. Оставьте штатную оплату и корзину.
+  Скопируйте на эту же страницу нативную форму T702 с линкхуком #popup:vopros
+  и сохраните настроенный приём заявок. При наличии подключите отдельную форму
+  #popup:vopros_before_pay. Виджет отправляет цели sng_v2_contact_telegram,
+  sng_v2_contact_vk и sng_v2_contact_max в существующий счётчик Яндекс Метрики.
+-->
 <div id="sng-basic-v2-embed">
   <p id="sng-basic-v2-fallback"><a href="https://mrkmsc.github.io/sng-online-basic/v2/" target="_blank" rel="noopener">Открыть базовый онлайн-курс в отдельной вкладке</a></p>
 </div>
 <style>
   #sng-basic-v2-embed > iframe { display:block; width:100%; border:0; margin:0; padding:0; }
   #sng-basic-v2-embed > p { margin:1rem auto; text-align:center; }
+  html.sng-contact-mounted .t898 { display:none !important; }
   html.sng-basic-v2-embedded #rec511571703 {
     position:fixed !important; top:0 !important; left:-200vw !important;
     width:100% !important; height:0 !important; overflow:hidden !important;
@@ -31,6 +38,26 @@
   frame.setAttribute('allowfullscreen', '');
   frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
 
+  const questionFallback = 'https://psy-sng.ru/#rec519083139';
+  const questionHooks = { general: '#popup:vopros', payment: '#popup:vopros_before_pay' };
+  let widget = null;
+  let paymentArea = null;
+
+  function questionRecord(kind) {
+    const specific = document.querySelector('.t702 .t-popup[data-tooltip-hook="' + questionHooks[kind] + '"]');
+    const popup = specific || document.querySelector('.t702 .t-popup[data-tooltip-hook="#popup:vopros"]');
+    return popup?.closest('[data-record-type="702"]')?.id.match(/^rec(\d+)$/)?.[1];
+  }
+
+  function init() {
+    frame.contentWindow?.postMessage({
+      channel: 'sng-basic-v2', type: 'init',
+      checkout: Boolean(paymentControl() && document.getElementById('rec813339612')),
+      questions: Object.keys(questionHooks).filter(questionRecord),
+      widget: Boolean(widget)
+    }, base.origin);
+  }
+
   function paymentControl() {
     return document.querySelector('#rec511571703 a[href^="#order:"]');
   }
@@ -38,9 +65,14 @@
   window.addEventListener('message', (event) => {
     if (event.origin !== base.origin || event.source !== frame.contentWindow ||
         event.data?.channel !== 'sng-basic-v2') return;
-    const { type, height, offset } = event.data;
+    const { type, height, offset, payment } = event.data;
     if (type === 'height' && Number.isInteger(height) && height > 0 && height <= 100000) {
       frame.height = String(height);
+      if (Number.isInteger(payment?.top) && Number.isInteger(payment?.bottom) &&
+          payment.top >= 0 && payment.bottom >= payment.top && payment.bottom <= height) {
+        paymentArea = payment;
+        widget?.reposition();
+      }
       fallback.hidden = true;
       if (paymentControl() && document.getElementById('rec813339612')) {
         document.documentElement.classList.add('sng-basic-v2-embedded');
@@ -54,18 +86,42 @@
       window.scrollTo({ top: Math.max(0, frame.getBoundingClientRect().top + scrollY + offset - 20),
         behavior: reduced ? 'auto' : 'smooth' });
     }
+    if (type === 'dismiss-contact') widget?.dismiss();
+    if (type === 'question' && Object.hasOwn(questionHooks, event.data.kind)) {
+      widget?.dismiss();
+      const record = questionRecord(event.data.kind);
+      if (record && typeof window.t702_showPopup === 'function') {
+        window.t702_showPopup(record);
+        window.t_popup__resizePopup?.(record);
+      } else {
+        location.assign(questionFallback);
+      }
+    }
     if (type === 'checkout' && event.data.kind === 'full') {
+      widget?.dismiss();
       const control = paymentControl();
       if (control && document.getElementById('rec813339612')) control.click();
     }
   });
-  frame.addEventListener('load', () => {
-    frame.contentWindow.postMessage({
-      channel: 'sng-basic-v2', type: 'init',
-      checkout: Boolean(paymentControl() && document.getElementById('rec813339612'))
-    }, base.origin);
-  });
+  frame.addEventListener('load', init);
   frame.src = source.href;
   course.prepend(frame);
+
+  import(new URL('contact-widget.js', base).href).then(({ mountContactWidget }) => {
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = new URL('contact-widget.css', base).href;
+    style.addEventListener('load', () => {
+      widget = mountContactWidget({
+        getProtectedRect() {
+          if (!paymentArea) return null;
+          const top = frame.getBoundingClientRect().top;
+          return { top: top + paymentArea.top, bottom: top + paymentArea.bottom };
+        }
+      });
+      init();
+    }, { once:true });
+    document.head.append(style);
+  }).catch((error) => console.warn('Не удалось загрузить виджет связи СНГ', error));
 })();
 </script>

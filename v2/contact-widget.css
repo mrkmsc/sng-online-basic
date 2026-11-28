@@ -1,0 +1,61 @@
+.sng-contact {
+  --sng-toggle-size:62px;
+  --sng-offset:26px;
+  position:fixed;
+  z-index:30;
+  inset-inline-end:calc(var(--sng-offset) + env(safe-area-inset-right, 0px));
+  inset-block-end:calc(var(--sng-offset) + env(safe-area-inset-bottom, 0px));
+  width:var(--sng-toggle-size);
+  font:600 .94rem/1.25 var(--body, Inter, system-ui, sans-serif);
+  color:#282321;
+}
+.sng-contact :is(button,a,ul,li,svg) { box-sizing:border-box }
+.sng-contact :is(button,a):focus-visible { outline:2px solid #952d2d; outline-offset:4px }
+.sng-contact-toggle {
+  display:grid; place-items:center; width:100%; height:var(--sng-toggle-size);
+  padding:0; border:1px solid #76302d; border-radius:50%; cursor:pointer;
+  color:#fff0e1; background:#8e302d; box-shadow:0 6px 18px #49231f42;
+  transition:transform .25s, box-shadow .25s;
+}
+.sng-contact-toggle svg {
+  grid-area:1/1; width:30px; height:30px; fill:none; stroke:currentColor;
+  stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round;
+  transition:opacity .28s, transform .28s;
+}
+.sng-contact-toggle .sng-contact-close { opacity:0; transform:rotate(-25deg) scale(.78) }
+.sng-contact-toggle[aria-expanded="true"] .sng-contact-close { opacity:1; transform:none }
+.sng-contact-toggle[aria-expanded="true"] .sng-contact-bubble { opacity:0; transform:scale(.78) }
+.sng-contact-menu {
+  display:grid; gap:8px; position:absolute;
+  inset-inline-end:12px; inset-block-end:calc(100% + 10px + var(--sng-menu-lift, 0px));
+  width:172px; max-width:calc(100vw - 60px);
+  max-height:min(var(--sng-menu-space, 100dvh), calc(100dvh - var(--sng-toggle-size) - 52px));
+  overflow-y:auto; padding:5px; margin:0; list-style:none;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .27s, visibility 0s linear .27s;
+  scrollbar-width:thin;
+}
+.sng-contact-toggle[aria-expanded="true"] + .sng-contact-menu {
+  opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s;
+}
+.sng-contact-menu li { transform:translateY(7px); opacity:0; transition:opacity .25s, transform .25s }
+.sng-contact-toggle[aria-expanded="true"] + .sng-contact-menu li {
+  opacity:1; transform:none; transition-delay:calc(var(--sng-entry) * 35ms);
+}
+.sng-contact-menu a {
+  min-height:44px; display:flex; gap:10px; align-items:center; padding:7px 12px;
+  border:1px solid #e5dacf; border-radius:30px; background:#f5ede2; color:#282321;
+  box-shadow:0 2px 6px #45312422; text-decoration:none;
+  transition:transform .25s, box-shadow .25s;
+}
+.sng-contact-menu a svg { width:22px; height:22px; flex:none; fill:currentColor }
+@media (hover:hover) {
+  .sng-contact-toggle:hover,.sng-contact-menu a:hover { transform:scale(1.025); box-shadow:0 5px 9px #49231f40 }
+}
+@media (max-width:760px) {
+  .sng-contact { --sng-toggle-size:60px; --sng-offset:18px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sng-contact * { transition:none !important }
+}
+body:has(.t-popup_show, .t706__cartwin_showed) .sng-contact { visibility:hidden }

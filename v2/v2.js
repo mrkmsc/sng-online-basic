@@ -1,5 +1,6 @@
 import { renderProgram } from './program.js?v=3';
 import { renderOptionalSections } from './options.js';
+import { mountContactWidget } from './contact-widget.js';
 
 renderProgram(document.getElementById('program-content'));
 renderOptionalSections();
@@ -48,10 +49,15 @@ for (const cover of document.querySelectorAll('.video-cover')) {
 const params = new URLSearchParams(location.search);
 const allowedParents = new Set(['https://psy-sng.ru', 'https://www.psy-sng.ru']);
 const parentOrigin = params.get('parent');
-if (window.parent !== window && params.get('embed') === '1' && allowedParents.has(parentOrigin)) {
+const embedded = window.parent !== window && params.get('embed') === '1' && allowedParents.has(parentOrigin);
+const paymentPanel = document.querySelector('.offer-purchase');
+if (!embedded) mountContactWidget({ getProtectedRect: () => paymentPanel.getBoundingClientRect() });
+if (embedded) {
   const page = document.getElementById('page');
   let ready = false;
   let checkout = false;
+  let questions = [];
+  let lastPayment = '';
   let resizeFrame = 0;
   let lastHeight = 0;
 
@@ -63,9 +69,13 @@ if (window.parent !== window && params.get('embed') === '1' && allowedParents.ha
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(() => {
       const height = Math.ceil(page.getBoundingClientRect().height);
-      if (height > 0 && height !== lastHeight) {
-        send('height', { height });
+      const rect = paymentPanel.getBoundingClientRect();
+      const payment = { top: Math.floor(rect.top + window.scrollY), bottom: Math.ceil(rect.bottom + window.scrollY) };
+      const paymentKey = payment.top + ':' + payment.bottom;
+      if (height > 0 && (height !== lastHeight || paymentKey !== lastPayment)) {
+        send('height', { height, payment });
         lastHeight = height;
+        lastPayment = paymentKey;
       }
     });
   }
@@ -75,6 +85,8 @@ if (window.parent !== window && params.get('embed') === '1' && allowedParents.ha
         event.data?.channel !== 'sng-basic-v2' || event.data.type !== 'init') return;
     ready = true;
     checkout = event.data.checkout === true;
+    questions = Array.isArray(event.data.questions) ? event.data.questions : [];
+    document.documentElement.classList.toggle('sng-contact-mounted', event.data.widget === true);
     lastHeight = 0;
     sendHeight();
     if (location.hash) requestAnimationFrame(sendHashAnchor);
@@ -86,11 +98,22 @@ if (window.parent !== window && params.get('embed') === '1' && allowedParents.ha
   document.addEventListener('toggle', sendHeight, true);
   sendHeight();
 
+  document.addEventListener('pointerdown', () => { if (ready) send('dismiss-contact'); });
+  document.addEventListener('keydown', (event) => {
+    if (ready && event.key === 'Escape') send('dismiss-contact');
+  });
+
   document.addEventListener('click', (event) => {
     if (!ready || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a');
     if (!link) return;
+    const question = link.dataset.question;
+    if (question && questions.includes(question)) {
+      event.preventDefault();
+      send('question', { kind: question });
+      return;
+    }
     if (checkout && link.dataset.checkout === 'full') {
       event.preventDefault();
       send('checkout', { kind: link.dataset.checkout });
