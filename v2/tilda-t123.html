@@ -33,8 +33,7 @@
   const bankOptions = {
     shopId: '8d03ed5d-b993-4b62-aa75-dd175a586398',
     showcaseId: '49245c3a-975b-4510-b7aa-dadd3dc8e077',
-    demoFlow: 'sms',
-    items: [{ name: 'Видеокурс - Все виды гипноза', price: 20000, quantity: 1 }],
+    items: [{ name: 'Видеокурс - Все Виды Гипноза', price: 20000, quantity: 1 }],
     promoCode: 'installment_0_0_6_8,6',
     sum: 20000
   };
@@ -42,7 +41,7 @@
 
   function bankApi() {
     const bank = window.tinkoff;
-    return typeof bank?.createDemo === 'function' || typeof bank?.create === 'function' ? bank : null;
+    return typeof bank?.create === 'function' ? bank : null;
   }
 
   function loadBank() {
@@ -73,11 +72,7 @@
     report('loading');
     try {
       const bank = await loadBank();
-      if (typeof bank.createDemo === 'function') {
-        await bank.createDemo(bankOptions);
-      } else {
-        await bank.create(bankOptions);
-      }
+      await bank.create(bankOptions);
       report('opened');
     } catch {
       report('unavailable');
