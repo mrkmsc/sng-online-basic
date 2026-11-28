@@ -1,4 +1,4 @@
-import { contactChannels } from './contact-config.js';
+import { contactChannels } from './contact-config.js?v=2';
 
 const bubble = '<path d="M20.5 11.6a8.5 8.5 0 0 1-8.6 8.1 9.4 9.4 0 0 1-3.5-.7L4 20.5l1.4-3.8a7.9 7.9 0 0 1-2-5.1 8.6 8.6 0 0 1 17.1 0Z"/><circle cx="8.6" cy="11.6" r=".8"/><circle cx="12" cy="11.6" r=".8"/><circle cx="15.4" cy="11.6" r=".8"/>';
 const close = '<path d="m6 6 12 12M18 6 6 18"/>';

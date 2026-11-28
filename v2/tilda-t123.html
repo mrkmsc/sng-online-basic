@@ -107,7 +107,7 @@
   frame.src = source.href;
   course.prepend(frame);
 
-  import(new URL('contact-widget.js', base).href).then(({ mountContactWidget }) => {
+  import(new URL('contact-widget.js?v=2', base).href).then(({ mountContactWidget }) => {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
     style.href = new URL('contact-widget.css', base).href;

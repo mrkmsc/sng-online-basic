@@ -1,6 +1,6 @@
 import { renderProgram } from './program.js?v=3';
 import { renderOptionalSections } from './options.js';
-import { mountContactWidget } from './contact-widget.js';
+import { mountContactWidget } from './contact-widget.js?v=2';
 
 renderProgram(document.getElementById('program-content'));
 renderOptionalSections();
