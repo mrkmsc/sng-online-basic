@@ -2,7 +2,7 @@
   Вставьте весь фрагмент в один блок T123 на отдельной странице V2, опубликованной
   на psy-sng.ru или www.psy-sng.ru. Оставьте одну корзину ST100 с открытием при добавлении товара.
   Полная оплата использует локальную ссылку заказа, как на странице Harmony.
-  Рассрочка ведёт на действующую форму школы.
+  Для рассрочки библиотека Т-Банка подключается при первом нажатии.
   Скопируйте на эту же страницу нативную форму T702 с линкхуком #popup:vopros
   и сохраните настроенный приём заявок. При наличии подключите отдельную форму
   #popup:vopros_before_pay. Виджет отправляет цели sng_v2_contact_telegram,
@@ -10,11 +10,13 @@
 -->
 <div id="sng-basic-v2-embed">
   <p hidden><a id="sng-basic-v2-order" href="#order:Онлайн-курс «Все виды гипноза»=20000">Начать обучение</a></p>
-  <p id="sng-basic-v2-fallback"><a href="https://mrkmsc.github.io/sng-online-basic/v2/" target="_blank" rel="noopener">Открыть базовый онлайн-курс в отдельной вкладке</a></p>
+  <p hidden><button id="sng-basic-v2-installment" type="button">Рассрочка 0%</button><span id="sng-basic-v2-installment-status" role="status"></span></p>
+  <p id="sng-basic-v2-fallback" hidden><a href="https://mrkmsc.github.io/sng-online-basic/v2/" target="_blank" rel="noopener">Открыть базовый онлайн-курс в отдельной вкладке</a></p>
 </div>
 <style>
   #sng-basic-v2-embed > iframe { display:block; width:100%; border:0; margin:0; padding:0; }
   #sng-basic-v2-embed > p { margin:1rem auto; text-align:center; }
+  #sng-basic-v2-embed > [hidden] { display:none; }
   html.sng-contact-mounted .t898 { display:none !important; }
 </style>
 <script>
@@ -26,13 +28,82 @@
   if (!course || !allowedParents.has(location.origin)) return;
   const fallback = document.getElementById('sng-basic-v2-fallback');
   const directPayment = document.getElementById('sng-basic-v2-order');
+  const directInstallment = document.getElementById('sng-basic-v2-installment');
+  const installmentStatus = document.getElementById('sng-basic-v2-installment-status');
+  const bankOptions = {
+    shopId: '8d03ed5d-b993-4b62-aa75-dd175a586398',
+    showcaseId: '49245c3a-975b-4510-b7aa-dadd3dc8e077',
+    demoFlow: 'sms',
+    items: [{ name: 'Видеокурс - Все виды гипноза', price: 20000, quantity: 1 }],
+    promoCode: 'installment_0_0_6_8,6',
+    sum: 20000
+  };
+  let installmentBusy = false;
+
+  function bankApi() {
+    const bank = window.tinkoff;
+    return typeof bank?.createDemo === 'function' || typeof bank?.create === 'function' ? bank : null;
+  }
+
+  function loadBank() {
+    if (bankApi()) return Promise.resolve(bankApi());
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      const stop = () => {
+        clearTimeout(timeout);
+        script.remove();
+        reject(new Error('T-Bank SDK unavailable'));
+      };
+      const timeout = setTimeout(stop, 12000);
+      script.src = 'https://forma.tbank.ru/static/onlineScript.js';
+      script.addEventListener('error', stop, { once:true });
+      script.addEventListener('load', () => {
+        const bank = bankApi();
+        if (!bank) return stop();
+        clearTimeout(timeout);
+        resolve(bank);
+      }, { once:true });
+      document.head.append(script);
+    });
+  }
+
+  async function openInstallment(report) {
+    if (installmentBusy) return;
+    installmentBusy = true;
+    report('loading');
+    try {
+      const bank = await loadBank();
+      if (typeof bank.createDemo === 'function') {
+        await bank.createDemo(bankOptions);
+      } else {
+        await bank.create(bankOptions);
+      }
+      report('opened');
+    } catch {
+      report('unavailable');
+    } finally {
+      installmentBusy = false;
+    }
+  }
+
   // Tilda reads the local #order link in its delegated click handler.
   directPayment.addEventListener('click', (event) => event.preventDefault());
   if (original) {
     if (location.hash === '#' + directPayment.id) {
-      fallback.hidden = true;
       directPayment.parentElement.hidden = false;
     }
+    if (location.hash === '#' + directInstallment.id) {
+      directInstallment.parentElement.hidden = false;
+      directInstallment.addEventListener('click', () => openInstallment((state) => {
+        directInstallment.disabled = state === 'loading';
+        installmentStatus.textContent = {
+          loading: 'Подключаем форму Т-Банка…',
+          unavailable: 'Форма Т-Банка не загрузилась. Попробуйте ещё раз.',
+          opened: ''
+        }[state];
+      }));
+    }
+    if (directPayment.parentElement.hidden && directInstallment.parentElement.hidden) fallback.hidden = false;
     return;
   }
   const source = new URL(base);
@@ -51,6 +122,7 @@
   const questionHooks = { general: '#popup:vopros', payment: '#popup:vopros_before_pay' };
   let widget = null;
   let paymentArea = null;
+  const fallbackTimer = setTimeout(() => { fallback.hidden = false; }, 20000);
 
   function questionRecord(kind) {
     const specific = document.querySelector('.t702 .t-popup[data-tooltip-hook="' + questionHooks[kind] + '"]');
@@ -62,6 +134,7 @@
     frame.contentWindow?.postMessage({
       channel: 'sng-basic-v2', type: 'init',
       checkout: cartReady(),
+      installment: true,
       questions: Object.keys(questionHooks).filter(questionRecord),
       widget: Boolean(widget)
     }, base.origin);
@@ -85,6 +158,7 @@
         event.data?.channel !== 'sng-basic-v2') return;
     const { type, height, offset, payment } = event.data;
     if (type === 'height' && Number.isInteger(height) && height > 0 && height <= 100000) {
+      clearTimeout(fallbackTimer);
       frame.height = String(height);
       if (Number.isInteger(payment?.top) && Number.isInteger(payment?.bottom) &&
           payment.top >= 0 && payment.bottom >= payment.top && payment.bottom <= height) {
@@ -112,6 +186,12 @@
     if (type === 'checkout' && event.data.kind === 'full' && cartReady()) {
       widget?.dismiss();
       directPayment.click();
+    }
+    if (type === 'checkout' && event.data.kind === 'installment') {
+      widget?.dismiss();
+      openInstallment((state) => frame.contentWindow.postMessage({
+        channel: 'sng-basic-v2', type: 'installment-status', state
+      }, base.origin));
     }
   });
   frame.addEventListener('load', () => {

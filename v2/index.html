@@ -26,8 +26,8 @@
 <link rel="modulepreload" href="options.js">
 <link rel="modulepreload" href="contact-widget.js?v=2">
 <link rel="modulepreload" href="contact-config.js?v=2">
-<script src="v2.js?v=9" type="module"></script>
-<script src="../hero-motion.js?v=3" defer></script>
+<script src="v2.js?v=10" type="module"></script>
+<script src="hero-motion.js?v=1" defer></script>
 </head>
 <body>
 <div id="page">
@@ -313,10 +313,12 @@
 <div class="offer-purchase"><p class="offer-price">20 000 ₽</p>
 <p class="offer-credit">Эта сумма учитывается при оплате соответствующего очного тренинга школы.</p>
 <div class="checkout-actions">
-<button type="button" class="button button-light checkout-cart" disabled>Начать обучение</button>
+<button type="button" class="button button-light checkout-cart" data-checkout="full" disabled>Начать обучение</button>
 <a class="button button-light checkout-link" href="https://psy-sng.ru/online-bazoviy?checkout=1#sng-basic-v2-order" target="_blank" rel="noopener">Начать обучение</a>
-<a class="button button-outline" data-checkout="installment" href="https://psy-sng.ru/online-bazoviy?checkout=1#rec511571703" target="_blank" rel="noopener">Рассрочка 0%</a>
+<button type="button" class="button button-outline checkout-cart" data-checkout="installment" disabled>Рассрочка 0%</button>
+<a class="button button-outline checkout-link" href="https://psy-sng.ru/online-bazoviy?checkout=1#sng-basic-v2-installment" target="_blank" rel="noopener">Рассрочка 0%</a>
 <a class="button button-outline question-cta" href="https://psy-sng.ru/#rec519083139" target="_blank" rel="noopener" data-question="payment">Задать вопрос перед оплатой</a>
+<p id="installment-status" role="status" hidden></p>
 </div>
 </div>
 </section>

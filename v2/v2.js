@@ -54,9 +54,11 @@ const paymentPanel = document.querySelector('.offer-purchase');
 if (!embedded) mountContactWidget({ getProtectedRect: () => paymentPanel.getBoundingClientRect() });
 if (embedded) {
   const page = document.getElementById('page');
-  const cartButton = paymentPanel.querySelector('.checkout-cart');
+  const cartButton = paymentPanel.querySelector('[data-checkout="full"]');
+  const installmentButton = paymentPanel.querySelector('[data-checkout="installment"]');
+  const installmentStatus = document.getElementById('installment-status');
   let ready = false;
-  let installment = false;
+  let installmentLoading = false;
   let questions = [];
   let lastPayment = '';
   let resizeFrame = 0;
@@ -83,10 +85,24 @@ if (embedded) {
 
   window.addEventListener('message', (event) => {
     if (event.source !== window.parent || event.origin !== parentOrigin ||
-        event.data?.channel !== 'sng-basic-v2' || event.data.type !== 'init') return;
+        event.data?.channel !== 'sng-basic-v2') return;
+    if (event.data.type === 'installment-status') {
+      const state = event.data.state;
+      if (!['loading', 'unavailable', 'opened'].includes(state)) return;
+      installmentLoading = state === 'loading';
+      installmentButton.disabled = installmentLoading;
+      installmentStatus.textContent = {
+        loading: 'Подключаем форму Т-Банка…',
+        unavailable: 'Форма Т-Банка не загрузилась. Попробуйте ещё раз.',
+        opened: ''
+      }[state];
+      installmentStatus.hidden = state === 'opened';
+      return;
+    }
+    if (event.data.type !== 'init') return;
     ready = true;
     cartButton.disabled = event.data.checkout !== true;
-    installment = event.data.installment === true;
+    installmentButton.disabled = installmentLoading || event.data.installment !== true;
     questions = Array.isArray(event.data.questions) ? event.data.questions : [];
     document.documentElement.classList.toggle('sng-contact-mounted', event.data.widget === true);
     lastHeight = 0;
@@ -106,6 +122,11 @@ if (embedded) {
   });
 
   cartButton.addEventListener('click', () => send('checkout', { kind: 'full' }));
+  installmentButton.addEventListener('click', () => {
+    installmentLoading = true;
+    installmentButton.disabled = true;
+    send('checkout', { kind: 'installment' });
+  });
 
   document.addEventListener('click', (event) => {
     if (!ready || event.defaultPrevented || event.button !== 0 ||
@@ -116,11 +137,6 @@ if (embedded) {
     if (question && questions.includes(question)) {
       event.preventDefault();
       send('question', { kind: question });
-      return;
-    }
-    if (installment && link.dataset.checkout === 'installment') {
-      event.preventDefault();
-      send('checkout', { kind: 'installment' });
       return;
     }
     const hash = link.getAttribute('href');
